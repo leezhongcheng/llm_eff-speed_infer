@@ -1,205 +1,156 @@
 # 项目进度日志
 
-> 大模型高效推理加速方法调研 — 执行进度追踪
+> 大模型高效推理加速方法调研 — 执行进度追踪（已校准）
 > 项目地址: https://github.com/leezhongcheng/llm_eff-speed_infer
+> 最后审阅: 2026-06-30
 
 ---
 
 ## 总体进度
 
-| Phase | 内容 | 状态 | 完成日期 |
-|-------|------|------|---------|
-| Phase 1 | 项目初始化与环境准备 | ✅ 完成 | 2025-06-30 |
-| Phase 2 | 数学基础与理论储备 | ✅ 完成 | 2025-06-30 |
-| Phase 3 | 论文发现（四维交叉搜索） | ✅ 完成 | 2025-06-30 |
+| Phase | 内容 | 状态 | 说明 |
+|-------|------|------|------|
+| Phase 1 | 项目初始化与环境准备 | ✅ 完成 | 目录结构、wiki骨架、git/github就绪 |
+| Phase 2 | 数学基础与理论储备 | 🔶 初稿完成 | 3篇wiki核心笔记已写，但Task 2.4综述阅读未完成，3篇均缺来源标注 |
+| Phase 3 | 论文发现 | 🔶 第一轮完成 | arXiv 15组搜索完成(140篇)，初版候选清单27篇；引用数据缺失(限流)、工业博客/引用链追溯/覆盖审计均未完成 |
 | Phase 4 | 深度阅读与笔记 | ⏳ 待开始 | — |
 | Phase 5 | 工业落地调研 | ⏳ 待开始 | — |
-| Phase 6 | VLM 推理框架源码深度分析 | ⏳ 待开始 | — |
+| Phase 6 | VLM推理框架源码分析 | ⏳ 待开始 | — |
 | Phase 7 | 工程方法论提炼 | ⏳ 待开始 | — |
 | Phase 8 | 合成与报告撰写 | ⏳ 待开始 | — |
-| Phase 9 | 知识库维护与完善 | ⏳ 待开始 | — |
+| Phase 9 | 知识库维护与完善 | ⏳ 持续中 | 与后续阶段并行 |
 
-**整体进度: 3/9 (33%)**
-
----
-
-## Phase 1: 项目初始化与环境准备 ✅
-
-**完成日期:** 2025-06-30
-
-### 交付物
-- [x] 项目目录结构（wiki/ + output/ + scripts/）
-- [x] Wiki 知识库骨架（SCHEMA.md, index.md, log.md）
-- [x] Git 仓库初始化
-- [x] GitHub 仓库创建与推送（leezhongcheng/llm_eff-speed_infer）
-- [x] .gitignore 配置
-
-### 文件清单
-```
-wiki/SCHEMA.md                                   — 标签体系 20+ 标签，页面规范
-wiki/index.md                                    — 页面目录索引
-wiki/log.md                                      — 操作日志
-wiki/concepts/quantization-math-foundations.md   — 量化数学基础
-wiki/concepts/neural-network-quantization-foundations.md — 神经网络量化基础
-wiki/concepts/speculative-decoding-math-foundations.md   — 推测解码数学基础
-.gitignore
-```
+**工作量进度估算:** 约 15-20%（骨架+资料池搭建完成，主体研究尚未开始）
 
 ---
 
-## Phase 2: 数学基础与理论储备 ✅
+## Phase 1: 项目初始化 ✅
 
-**完成日期:** 2025-06-30
+**完成日期:** 2026-06-30
 
-### 已完成任务
-- [x] Task 2.1: 量化数学基础学习
-- [x] Task 2.2: 神经网络量化基础学习
-- [x] Task 2.3: 推测解码数学基础学习
-- [ ] Task 2.4: 经典综述与教材系统阅读（待 Phase 4 并行执行）
-- [x] Task 2.5: 数学基础交叉引用建立（嵌入各页面末尾）
-
-### 知识点覆盖
-
-#### 量化数学原理
-| 模块 | 状态 | Wiki 页面 |
-|------|------|----------|
-| 均匀量化基础（scale/zero_point 推导） | ✅ | quantization-math-foundations §1 |
-| 量化误差分析（MSE, clipping vs rounding） | ✅ | quantization-math-foundations §2 |
-| 对称 vs 非对称量化 | ✅ | quantization-math-foundations §3 |
-| STE（Straight-Through Estimator） | ✅ | quantization-math-foundations §4 |
-| 向量量化（VQ, Product Quantization） | ✅ | quantization-math-foundations §5 |
-| 信息论基础（Rate-Distortion Theory） | ✅ | quantization-math-foundations §6 |
-
-#### 神经网络量化基础
-| 模块 | 状态 | Wiki 页面 |
-|------|------|----------|
-| 权重 vs 激活分布差异 | ✅ | neural-network-quantization-foundations §1 |
-| PTQ 校准（Calibration）| ✅ | neural-network-quantization-foundations §2 |
-| GPTQ 逐层贪心 + Hessian 修正 | ✅ | neural-network-quantization-foundations §3 |
-| CLE / SmoothQuant 数学动机 | ✅ | neural-network-quantization-foundations §4 |
-| Outlier 成因分析 | ✅ | neural-network-quantization-foundations §5 |
-
-#### 推测解码数学基础
-| 模块 | 状态 | Wiki 页面 |
-|------|------|----------|
-| 自回归瓶颈证明 | ✅ | speculative-decoding-math-foundations §1 |
-| 拒绝采样核心原理 | ✅ | speculative-decoding-math-foundations §2 |
-| Losslessness 证明（Theorem 1） | ✅ | speculative-decoding-math-foundations §3 |
-| 加速比公式推导 | ✅ | speculative-decoding-math-foundations §4 |
-| Tree Attention 数学 | ✅ | speculative-decoding-math-foundations §5 |
+### 交付物 (Git 可验证)
+- [x] 项目目录结构 (`wiki/`, `output/`, `scripts/`)
+- [x] `wiki/SCHEMA.md` — 标签体系 20+ 标签
+- [x] `wiki/index.md` — 页面目录索引
+- [x] `wiki/log.md` — 操作日志
+- [x] `.gitignore`
+- [x] Git 初始化, GitHub: `leezhongcheng/llm_eff-speed_infer`
 
 ---
 
-## Phase 3: 论文发现 ✅
+## Phase 2: 数学基础与理论储备 🔶 初稿完成
 
-**完成日期:** 2025-06-30
+**提交日期:** 2026-06-30
 
-### 搜索策略
-- 15 组搜索查询，覆盖量化（11组）+ 推测解码（4组）
-- 使用 arxiv API title/abstract 精准搜索
-- 每组取 top-10 relevant 结果
-- 结果去重：140 篇唯一论文
+### 任务完成情况
 
-### 搜索结果
+| Task | 内容 | 状态 | 备注 |
+|------|------|------|------|
+| 2.1 | 量化数学基础 | ✅ 初稿 | 覆盖均匀量化/误差分析/STE/VQ/信息论；缺引用来源 |
+| 2.2 | 神经网络量化基础 | ✅ 初稿 | 覆盖权重vs激活/校准/GPTQ贪心/SmoothQuant/Outlier；缺引用来源 |
+| 2.3 | 推测解码数学基础 | ✅ 初稿 | 覆盖拒绝采样/losslessness/加速比/Tree Attention；缺引用来源 |
+| 2.4 | 经典综述阅读 | ❌ 未开始 | 计划中4篇综述(Gholami/Nagel/Krishnamoorthi/Jacob)均未读 |
+| 2.5 | 交叉引用建立 | 🔶 部分 | 每篇末尾有"在前沿方法中的应用"段落，但链接目标页尚未创建 |
 
-| 类别 | 查询 | 结果数 |
-|------|------|--------|
-| 量化—Weight-only + INT4 | ti:GPTQ/AWQ/"weight-only quantization" | 76 |
-| 量化—W8A8 | ti:SmoothQuant/LLM.int8()/"weight activation quantization" | 31 |
-| 量化—FP8 | ti:FP8 AND ti:quantization | 3 |
-| 量化—W4A4/W4A8 | ti:W4A4/W4A8/QuaRot | 15 |
-| 量化—KV Cache | ti:"KV cache" AND ti:quantization/KIVI/KVQuant | 68 |
-| 量化—MoE | MoE + quantization | 57 |
-| 量化—VLM | VLM + quantization | 32 |
-| 量化—Vector/Codebook | ti:AQLM/QuIP/GPTVQ/"vector quantization" | 1311 |
-| 量化—Mixed-precision | "mixed-precision quantization" | 238 |
-| 量化—MX Format | ti:Microscaling/MXFP | 32 |
-| 量化—Binary/Ternary | ti:BitNet/"binary/ternary quantization" | 137 |
-| 推测解码—基础 | ti:"speculative decoding/sampling" | 374 |
-| 推测解码—树状 | ti:SpecInfer/Sequoia/"tree attention" | 15 |
-| 推测解码—自推测 | ti:Eagle/Medusa/DFlash/DSpark/"self-speculative" | 335 |
-| 推测解码—阶段式 | ti:Ouroboros/REST/"staged speculative" | 1032 |
-
-### 候选论文质量筛选
-
-**筛选标准:**
-- ≥5 citations OR 顶会论文 OR 前沿 SOTA 方法
-- 排除：纯理论无实验 / 仅<1B 实验 / 无框架集成路径
-
-**筛选结果: 27 篇入选**
-
-| 优先级 | 数量 | 引用门槛 | 代表 |
-|--------|------|---------|------|
-| ⭐1 必读 | 6 篇 | ≥500 citations | GPTQ(2193), QLoRA(2200), LLM.int8(1800), AWQ(800), SmoothQuant(900), Leviathan(600) |
-| ⭐2 重点 | 13 篇 | 100-500 citations | QuIP#, AQLM, QuaRot, SpecInfer, Medusa, Eagle, KVQuant, OmniQuant... |
-| ⭐3 关注 | 8 篇 | 25-100 citations 或 2025 前沿 | BitNet v2, FireQ, SQuat, MBQ, Q-VLM, DFlash/DSpark (待确认)... |
-
-### 四维覆盖度审计
-
-| 维度 | 覆盖情况 |
-|------|---------|
-| 模型类别 | ✅ Dense LLM (全面) · ✅ MoE (MxMoE, DeepSeek Quant) · ✅ VLM (Q-VLM, MBQ) · ❌ Encoder-Decoder (无) |
-| 量化对象 | ✅ Weight-only · ✅ W8A8 · ✅ W4A4 · ✅ KV Cache · ✅ Gradient (QLoRA) |
-| 粒度 | ✅ Per-tensor · ✅ Per-channel · ✅ Per-group · ✅ Per-token · ✅ Block-wise · ✅ Vector/Codebook · ✅ Fine-mixed |
-| 数据格式 | ✅ INT8 · ✅ INT4 · ✅ INT2 · ✅ FP8 · ✅ NF4 · ✅ Ternary · ✅ Mixed · ⚠️ MX (仅部分覆盖) |
-
-### 交付物
-- [x] `wiki/comparisons/quantization-paper-candidates.md` — 27 篇候选论文清单（含四维坐标）
-- [x] `wiki/raw/search_results/batch_search_results.json` — 15 组搜索原始结果
-- [x] `wiki/raw/search_results/unique_papers.json` — 140 篇去重论文
-- [x] `wiki/raw/search_results/citation_data.json` — 引用数据
-- [x] `scripts/batch_search.py` — 批量搜索脚本
-- [x] `scripts/search_arxiv.py` — arxiv 搜索脚本
+### 已知缺陷
+- 三篇数学基础页面的 frontmatter `sources: []` 为空 — 这些内容基于通用知识撰写，缺少原始论文引用
+- 应补充来源，例如 LLM.int8() 原始论文作为 Outlier 分析的引用，Leviathan 2023 作为推测解码证明的引用
+- Task 2.4（综述阅读）建议与 Phase 4 深度阅读并行完成
 
 ---
 
-## 待执行: Phase 4-9
+## Phase 3: 论文发现 🔶 第一轮完成
 
-### Phase 4: 深度阅读（预计 5-7 天）
-- 优先级 1: 6 篇必读论文精读
-- 优先级 2: 13 篇重点论文阅读
-- 优先级 3: 8 篇前沿方法调研
-- VLM 量化专题补充
+**提交日期:** 2026-06-30
 
-### Phase 5: 工业落地调研（预计 3-4 天）
-- 8 个推理框架量化/推测解码功能矩阵
-- 量化工具链调研
-- 生产案例收集
+### 子阶段状态
 
-### Phase 6: VLM 框架源码深度分析（预计 4-5 天，委托 Codex）
-- vLLM 量化推理全链路
-- vLLM/SGLang 推测解码
-- TensorRT-LLM 量化
-- llama.cpp GGUF
+| 子阶段 | 计划内容 | 状态 | 备注 |
+|--------|---------|------|------|
+| 3.1 | arXiv 第一轮搜索 | ✅ 完成 | 15组查询，140篇去重论文 |
+| 3.2 | Semantic Scholar 引用数据 | ❌ 未完成 | 28次查询中26次限流(429)，仅GPTQ/MBQ成功 |
+| 3.3 | 质量筛选 → 候选清单 | 🔶 初稿 | 27篇候选，引用数混合来源(手动估计+1条API) |
+| 3.4 | 四维覆盖度审计 | ❌ 未完成 | 仅有口头描述，无独立审计文件 |
+| 3.5 | 工业博客/技术报告搜索 | ❌ 未开始 | 13+源未访问 |
+| 3.6 | 引用链追溯 | ❌ 未开始 | — |
+| 3.7 | DFlash/DSpark 专项搜索 | ❌ 未开始 | — |
 
-### Phase 7: 工程方法论提炼（预计 3-4 天）
-- 模型结构适配解析
-- 运行时算子分发
-- 量化算子适配
-- 推测解码实现模式
+### arXiv 搜索覆盖 (15组)
 
-### Phase 8: 合成与报告（预计 4-5 天）
-- 综述文档撰写
-- PPT 汇报大纲
-- 对比表格生成
+| 方向 | 查询数 | 搜索结果 |
+|------|--------|---------|
+| 量化 | 11组 | Weight-only(76), W8A8(31), FP8(3), W4A4(15), KV Cache(68), MoE(57), VLM(32), Vector/Codebook(1311), Mixed-precision(238), MX(32), Binary/Ternary(137) |
+| 推测解码 | 4组 | 基础(374), 树状(15), 自推测(335), 阶段式(1032) |
 
-### Phase 9: 知识库维护（预计 1-2 天）
-- Wiki Lint 检查
-- 交叉引用补全
+### 候选清单 (27篇，引用数混合来源)
+
+| 优先级 | 数量 | 说明 |
+|--------|------|------|
+| ⭐1 必读 | 6篇 | GPTQ(API), AWQ(手估), LLM.int8(手估), SmoothQuant(手估), QLoRA(手估), Leviathan(手估) |
+| ⭐2 重点 | 13篇 | QuIP#, AQLM, QuaRot, SpecInfer, Medusa, Eagle, KVQuant, OmniQuant... |
+| ⭐3 关注 | 8篇 | BitNet v2, FireQ, SQuat, MBQ(API), Q-VLM, DFlash/DSpark(待确认)... |
+
+### 可追溯性缺陷
+- 27篇候选中有约10篇不在 140篇去重结果中 → 来自人工补充但无来源标注
+- 引用数大部分为手动估计（基于领域常识），无法从仓库数据复现
+- 候选清单生成脚本未保存，无法复现从140篇→27篇的筛选过程
+
+### 待修复
+1. 补充 Semantic Scholar 引用数据（延时重试）
+2. 保存筛选脚本 `scripts/filter_candidates.py`
+3. 创建 `wiki/raw/search_results/candidate-source-map.json` 标注每篇来源
+4. 补全工业博客搜索 (Task 3.5)
+5. 创建覆盖度审计文件 (Task 3.4)
+
+---
+
+## 仓库审计（基于审阅反馈）
+
+### 已确认问题
+
+| # | 问题 | 严重度 | 状态 |
+|---|------|--------|------|
+| 1 | PROGRESS.md 日期写为 2025-06-30 → 应为 2026-06-30 | 🔴 高 | ✅ 已修复 |
+| 2 | Phase 2/3 标记为"完成"过于乐观 | 🔴 高 | ✅ 已修复 |
+| 3 | citation_data.json 26/28条目为 HTTP 429 | 🟡 中 | ⏳ 待重试 |
+| 4 | 候选清单10篇不在unique_papers中，无来源标注 | 🟡 中 | ⏳ 待补 |
+| 5 | wiki/index.md 未更新(仍显示3页)，log.md 缺少Phase 3记录 | 🟡 中 | ⏳ 待补 |
+| 6 | Phase编号不一致(实施规划中后半部分编号漂移) | 🟡 中 | ⏳ 待修复 |
+| 7 | .gitignore 排除了 .hermes/plans/ → 计划文件不在仓库 | 🟡 中 | ✅ 已修复 |
+| 8 | 三篇数学页面 sources: [] 为空 | 🟢 低 | ⏳ 待补充 |
+
+---
+
+## 整改清单
+
+| # | 整改项 | 状态 |
+|---|--------|------|
+| 1 | 修正所有日期 2025→2026 | ✅ 已修复 |
+| 2 | PROGRESS.md 重写，如实反映进度 | ✅ 已修复 |
+| 3 | .gitignore 改为 `.hermes/tmp/`，纳入计划文件 | ✅ 已修复 |
+| 4 | Semantic Scholar 引用数据重试 | ⏳ 待执行 |
+| 5 | 创建 candidate-source-map.json | ⏳ 待执行 |
+| 6 | 创建 coverage-audit.md | ⏳ 待执行 |
+| 7 | 更新 wiki/index.md 和 wiki/log.md | ⏳ 待执行 |
+| 8 | 修复实施规划 Phase 编号不一致 | ⏳ 待执行 |
+| 9 | 数学页面补充 sources 引用 | ⏳ 待执行 |
+| 10 | 工业博客搜索 (Phase 3.5) | ⏳ 待执行 |
 
 ---
 
 ## 关键文件索引
 
-| 文件 | 说明 |
-|------|------|
-| `.hermes/plans/2025-06-30_000000-llm-efficient-inference-survey.md` | 完整实施规划 |
-| `wiki/SCHEMA.md` | Wiki 规范与标签体系 |
-| `wiki/index.md` | Wiki 页面索引 |
-| `wiki/log.md` | Wiki 操作日志 |
-| `wiki/concepts/quantization-math-foundations.md` | 量化数学基础 |
-| `wiki/concepts/neural-network-quantization-foundations.md` | 神经网络量化基础 |
-| `wiki/concepts/speculative-decoding-math-foundations.md` | 推测解码数学基础 |
-| `wiki/comparisons/quantization-paper-candidates.md` | 候选论文清单 |
-| `scripts/batch_search.py` | 批量搜索脚本 |
-| `scripts/search_arxiv.py` | arXiv 搜索工具 |
+| 文件 | 说明 | Git跟踪 |
+|------|------|---------|
+| `.hermes/plans/2025-06-30_000000-llm-efficient-inference-survey.md` | 完整实施规划 (9 Phase) | ✅ 已纳入 |
+| `PROGRESS.md` | 项目进度日志 | ✅ |
+| `wiki/SCHEMA.md` | Wiki 标签体系与页面规范 | ✅ |
+| `wiki/index.md` | Wiki 页面索引 | ✅ |
+| `wiki/log.md` | Wiki 操作日志 | ✅ |
+| `wiki/concepts/quantization-math-foundations.md` | 量化数学基础 (初稿) | ✅ |
+| `wiki/concepts/neural-network-quantization-foundations.md` | 神经网络量化基础 (初稿) | ✅ |
+| `wiki/concepts/speculative-decoding-math-foundations.md` | 推测解码数学基础 (初稿) | ✅ |
+| `wiki/comparisons/quantization-paper-candidates.md` | 候选论文清单 (27篇) | ✅ |
+| `wiki/raw/search_results/batch_search_results.json` | 15组搜索原始结果 | ✅ |
+| `scripts/batch_search.py` | 批量搜索脚本 | ✅ |
+| `scripts/search_arxiv.py` | arXiv 搜索工具 | ✅ |

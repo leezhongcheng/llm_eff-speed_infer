@@ -14,5 +14,5 @@ venv/
 .vscode/
 .idea/
 
-# Hermes
-.hermes/plans/
+# Hermes (keep plans tracked)
+.hermes/tmp/

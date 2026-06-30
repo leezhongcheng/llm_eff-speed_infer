@@ -1,0 +1,120 @@
+{
+  "2210.17323": {
+    "label": "GPTQ",
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "year": 2022,
+    "citations": 2193,
+    "influential": 359
+  },
+  "2306.00978": {
+    "label": "AWQ",
+    "error": "HTTP Error 429: "
+  },
+  "2208.07339": {
+    "label": "LLM.int8()",
+    "error": "HTTP Error 429: "
+  },
+  "2211.10438": {
+    "label": "SmoothQuant",
+    "error": "HTTP Error 429: "
+  },
+  "2305.14314": {
+    "label": "QLoRA",
+    "error": "HTTP Error 429: "
+  },
+  "2404.00456": {
+    "label": "QuaRot",
+    "error": "HTTP Error 429: "
+  },
+  "2310.19102": {
+    "label": "Atom",
+    "error": "HTTP Error 429: "
+  },
+  "2308.13137": {
+    "label": "OmniQuant",
+    "error": "HTTP Error 429: "
+  },
+  "2402.04396": {
+    "label": "QuIP#",
+    "error": "HTTP Error 429: "
+  },
+  "2401.06118": {
+    "label": "AQLM",
+    "error": "HTTP Error 429: "
+  },
+  "2402.17764": {
+    "label": "BitNet b1.58",
+    "error": "HTTP Error 429: "
+  },
+  "2402.02750": {
+    "label": "KIVI",
+    "error": "HTTP Error 429: "
+  },
+  "2401.18079": {
+    "label": "KVQuant",
+    "error": "HTTP Error 429: "
+  },
+  "2405.14256": {
+    "label": "ZipCache",
+    "error": "HTTP Error 429: "
+  },
+  "2211.17192": {
+    "label": "Leviathan 2023 (SpecDec)",
+    "error": "HTTP Error 429: "
+  },
+  "2302.01318": {
+    "label": "Chen 2023 (SpecSampling)",
+    "error": "HTTP Error 429: "
+  },
+  "2305.09781": {
+    "label": "SpecInfer",
+    "error": "HTTP Error 429: "
+  },
+  "2401.10774": {
+    "label": "Medusa",
+    "error": "HTTP Error 429: "
+  },
+  "2401.07851": {
+    "label": "Eagle",
+    "error": "HTTP Error 429: "
+  },
+  "2402.12374": {
+    "label": "Sequoia",
+    "error": "HTTP Error 429: "
+  },
+  "2308.04623": {
+    "label": "Staged SpecDec",
+    "error": "HTTP Error 429: "
+  },
+  "2404.19737": {
+    "label": "Multi-token Prediction",
+    "error": "HTTP Error 429: "
+  },
+  "2410.08119": {
+    "label": "Q-VLM",
+    "error": "HTTP Error 429: "
+  },
+  "2412.19509": {
+    "label": "MBQ",
+    "title": "MBQ: Modality-Balanced Quantization for Large Vision-Language Models",
+    "year": 2024,
+    "citations": 33,
+    "influential": 8
+  },
+  "2505.20839": {
+    "label": "FireQ",
+    "error": "HTTP Error 429: "
+  },
+  "2503.24358": {
+    "label": "SQuat",
+    "error": "HTTP Error 429: "
+  },
+  "2504.18415": {
+    "label": "BitNet v2",
+    "error": "HTTP Error 429: "
+  },
+  "2509.15206": {
+    "label": "Fair-GPTQ",
+    "error": "HTTP Error 429: "
+  }
+}

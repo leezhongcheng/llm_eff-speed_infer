@@ -18,7 +18,7 @@
 | 2404.19737 | Better & Faster Large Language Models via Multi-token Prediction | 2024 | 300 | 多 Token 预测 | 多 prediction head |
 | 2305.09781 | SpecInfer: Accelerating LLM Serving with Tree-based Speculative Inference | 2023 | 250 | 树状推测 | 多 draft model + tree attention |
 | 2401.10774 | Medusa: Simple LLM Inference Acceleration Framework | 2024 | 200 | 多头草稿 | 多 Medusa head (自推测) |
-| 2401.07851 | Eagle: Speculative Sampling Requires Rethinking Feature Uncertainty | 2024 | 150 | 自推测 | Feature-level draft model |
+| 2401.15077 | Eagle: Speculative Sampling Requires Rethinking Feature Uncertainty | 2024 | 150 | 自推测 | Feature-level draft model |
 
 ## 优先级 3 (关注 — 引用≥50 或前沿方向)
 

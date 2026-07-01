@@ -1,0 +1,127 @@
+{
+  "_description": "Maps each candidate paper to its discovery source(s). Sources: 'search:<category>' for arXiv results, 'manual_addition:<reason>' for hand-picked papers.",
+  "_last_updated": "2026-07-01",
+  "_total_candidates": 27,
+  "_in_unique_papers": 17,
+  "_manual_additions": 10,
+  "candidates": {
+    "2210.17323": {
+      "label": "GPTQ",
+      "source": "manual_addition:ubiquitous_reference",
+      "note": "不在140篇搜索结果中。GPTQ 是量化领域引用最高的论文之一，作为 PTQ 标杆必然纳入。应通过 arxiv 搜索 'GPTQ' 精确标题匹配补入搜索池。"
+    },
+    "2306.00978": {
+      "label": "AWQ",
+      "source": "search:Weight-only + INT4"
+    },
+    "2208.07339": {
+      "label": "LLM.int8()",
+      "source": "search:Weight+Activation (W8A8)"
+    },
+    "2211.10438": {
+      "label": "SmoothQuant",
+      "source": "manual_addition:ubiquitous_reference",
+      "note": "不在140篇搜索结果中。SmoothQuant 是 W8A8 量化核心方法。应通过 arxiv 搜索 'SmoothQuant' 精确标题匹配补入搜索池。"
+    },
+    "2305.14314": {
+      "label": "QLoRA",
+      "source": "manual_addition:ubiquitous_reference",
+      "note": "不在140篇搜索结果中。QLoRA 是量化+微调标杆，NF4 格式代表。应通过 arxiv 搜索 'QLoRA' 精确标题匹配补入搜索池。"
+    },
+    "2308.13137": {
+      "label": "OmniQuant",
+      "source": "search:Weight+Activation (W8A8)"
+    },
+    "2402.17764": {
+      "label": "BitNet b1.58",
+      "source": "manual_addition:domain_knowledge",
+      "note": "不在140篇搜索结果中。BitNet b1.58 是原生低比特训练的代表工作，可能因搜索词为 'quantization LLM' 而 arxiv 标题关键词偏向 '1-bit' 遗漏。"
+    },
+    "2310.19102": {
+      "label": "Atom",
+      "source": "search:Weight+Activation (W8A8)"
+    },
+    "2402.04396": {
+      "label": "QuIP#",
+      "source": "search:Vector/Codebook quantization"
+    },
+    "2401.18079": {
+      "label": "KVQuant",
+      "source": "search:KV Cache quantization"
+    },
+    "2401.06118": {
+      "label": "AQLM",
+      "source": "manual_addition:domain_knowledge",
+      "note": "不在140篇搜索结果中。AQLM 是 2-bit 向量量化 SOTA。arxiv ID 2401.06118 应存在于 Vector/Codebook 搜索组中，可能是搜索时被截断(top-15)。需补入搜索池。"
+    },
+    "2404.00456": {
+      "label": "QuaRot",
+      "source": "search:W4A4/W4A8"
+    },
+    "2402.02750": {
+      "label": "KIVI",
+      "source": "search:KV Cache quantization"
+    },
+    "2405.14256": {
+      "label": "ZipCache",
+      "source": "search:KV Cache quantization"
+    },
+    "2412.19509": {
+      "label": "MBQ",
+      "source": "search:VLM quantization"
+    },
+    "2504.18415": {
+      "label": "BitNet v2",
+      "source": "search:Binary/Ternary quantization"
+    },
+    "2410.08119": {
+      "label": "Q-VLM",
+      "source": "search:VLM quantization"
+    },
+    "2505.20839": {
+      "label": "FireQ",
+      "source": "search:FP8 quantization"
+    },
+    "2503.24358": {
+      "label": "SQuat",
+      "source": "search:KV Cache quantization"
+    },
+    "2211.17192": {
+      "label": "Leviathan 2023 (SpecDec)",
+      "source": "manual_addition:ubiquitous_reference",
+      "note": "不在搜索结果中。Leviathan 2023 是推测解码开山之作，参考数 ~600。应通过精确标题匹配补入搜索池。"
+    },
+    "2302.01318": {
+      "label": "Chen 2023 (SpecSampling)",
+      "source": "manual_addition:ubiquitous_reference",
+      "note": "不在搜索结果中。DeepMind 独立提出推测解码，参考数 ~350。应通过精确标题匹配补入搜索池。"
+    },
+    "2404.19737": {
+      "label": "Multi-Token Prediction",
+      "source": "manual_addition:domain_knowledge",
+      "note": "不在搜索结果中。Meta 多 token 预测，参考数 ~300，推测解码核心引用。"
+    },
+    "2305.09781": {
+      "label": "SpecInfer",
+      "source": "search:SpecDec: Tree-based"
+    },
+    "2401.10774": {
+      "label": "Medusa",
+      "source": "manual_addition:domain_knowledge",
+      "note": "不在搜索结果中。Medusa 是多头草稿方向核心方法，参考数 ~200。可能因 arXiv ID 较新未被搜索捕获。"
+    },
+    "2401.15077": {
+      "label": "Eagle",
+      "source": "manual_addition:domain_knowledge",
+      "note": "arXiv ID 修正: 原错误标注为 2401.07851（实际为一篇 survey）。正确 ID 为 2401.15077。Eagle 是自推测解码核心方法，参考数 ~150。"
+    },
+    "2308.04623": {
+      "label": "Staged Spec Dec",
+      "source": "search:SpecDec: Staged/Cascading"
+    },
+    "2402.12374": {
+      "label": "Sequoia",
+      "source": "search:SpecDec: Tree-based"
+    }
+  }
+}

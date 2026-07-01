@@ -8,7 +8,10 @@
   },
   "2306.00978": {
     "label": "AWQ",
-    "error": "HTTP Error 429: "
+    "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+    "year": 2023,
+    "citations": 1481,
+    "influential": 217
   },
   "2208.07339": {
     "label": "LLM.int8()",
@@ -16,7 +19,10 @@
   },
   "2211.10438": {
     "label": "SmoothQuant",
-    "error": "HTTP Error 429: "
+    "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+    "year": 2022,
+    "citations": 1694,
+    "influential": 230
   },
   "2305.14314": {
     "label": "QLoRA",
@@ -36,7 +42,10 @@
   },
   "2402.04396": {
     "label": "QuIP#",
-    "error": "HTTP Error 429: "
+    "title": "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks",
+    "year": 2024,
+    "citations": 353,
+    "influential": 59
   },
   "2401.06118": {
     "label": "AQLM",
@@ -74,13 +83,12 @@
     "label": "Medusa",
     "error": "HTTP Error 429: "
   },
-  "2401.07851": {
-    "label": "Eagle",
-    "error": "HTTP Error 429: "
-  },
   "2402.12374": {
     "label": "Sequoia",
-    "error": "HTTP Error 429: "
+    "title": "Sequoia: Scalable, Robust, and Hardware-aware Speculative Decoding",
+    "year": 2024,
+    "citations": 97,
+    "influential": 11
   },
   "2308.04623": {
     "label": "Staged SpecDec",
@@ -92,7 +100,10 @@
   },
   "2410.08119": {
     "label": "Q-VLM",
-    "error": "HTTP Error 429: "
+    "title": "Q-VLM: Post-training Quantization for Large Vision-Language Models",
+    "year": 2024,
+    "citations": 40,
+    "influential": 3
   },
   "2412.19509": {
     "label": "MBQ",
@@ -107,14 +118,27 @@
   },
   "2503.24358": {
     "label": "SQuat",
-    "error": "HTTP Error 429: "
+    "title": "SQuat: Subspace-orthogonal KV Cache Quantization",
+    "year": 2025,
+    "citations": 4,
+    "influential": 1
   },
   "2504.18415": {
     "label": "BitNet v2",
-    "error": "HTTP Error 429: "
+    "title": "BitNet v2: Native 4-bit Activations with Hadamard Transformation for 1-bit LLMs",
+    "year": 2025,
+    "citations": 18,
+    "influential": 1
   },
   "2509.15206": {
     "label": "Fair-GPTQ",
-    "error": "HTTP Error 429: "
+    "title": "Fair-GPTQ: Bias-Aware Quantization for Large Language Models",
+    "year": 2025,
+    "citations": 1,
+    "influential": 0
+  },
+  "2401.15077": {
+    "label": "Eagle (correct)",
+    "error": "Pending - API rate-limited"
   }
 }

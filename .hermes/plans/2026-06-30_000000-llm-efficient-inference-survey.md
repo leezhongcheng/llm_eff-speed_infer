@@ -335,7 +335,7 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 
 ## Phase 3: 论文发现（Paper Discovery）
 
-### Task 2.1: 量化方向论文搜索（第一轮）—— 四维分类体系
+### Task 3.1: 量化方向论文搜索（第一轮）—— 四维分类体系
 
 **Objective:** 使用 arxiv API + Semantic Scholar 系统性搜索量化相关论文，覆盖模型类别、量化对象、粒度类别、数据格式四个维度，确保无盲区覆盖。
 
@@ -534,7 +534,7 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 - arxiv: "dynamic AND speculative AND decoding" (broad search)
 ```
 
-### Task 2.3: 工业技术博客和技术报告搜索
+### Task 3.3: 工业技术博客和技术报告搜索
 
 **Objective:** 搜索各推理框架、公司的技术博客和工程分享
 
@@ -558,7 +558,7 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 
 **Step 2: 保存到 `wiki/raw/articles/` 并在 index.md 索引**
 
-### Task 2.4: 补充搜索（第二轮）—— 引用链追溯
+### Task 3.4: 补充搜索（第二轮）—— 引用链追溯
 
 **Objective:** 通过 "cited by" 和 "references" 关系，补充第一轮遗漏的重要论文
 
@@ -570,9 +570,9 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 
 ---
 
-## Phase 3: 深度阅读与笔记（Deep Reading）
+## Phase 4: 深度阅读与笔记（Deep Reading）
 
-### Task 3.1: 量化核心论文精读（优先级 1-2）—— 按四维坐标组织
+### Task 4.1: 量化核心论文精读（优先级 1-2）—— 按四维坐标组织
 
 **选文原则：** 每个维度至少有一篇代表性论文入选精读，关键维度（Weight-only + INT4 + Per-group）可多选。
 
@@ -641,7 +641,7 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 
 > **注：** DFlash、DSpark 的具体论文信息将在 Phase 3 搜索后补充确认。优先级 3 的论文在 Phase 3 搜索完成后根据覆盖度决定是否精读。
 
-### Task 3.3: VLM 量化专题论文精读
+### Task 4.3: VLM 量化专题论文精读
 
 | 优先级 | 论文 |
 |--------|------|
@@ -653,9 +653,9 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 
 ---
 
-## Phase 4: 工业落地调研
+## Phase 5: 工业落地调研
 
-### Task 4.1: 推理框架量化功能对比
+### Task 5.1: 推理框架量化功能对比
 
 **Objective:** 系统梳理主流推理框架的量化支持矩阵
 
@@ -678,7 +678,7 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 
 **输出:** `wiki/comparisons/inference-framework-quantization-matrix.md`
 
-### Task 4.2: 推测解码工业实现调研
+### Task 5.2: 推测解码工业实现调研
 
 **调研维度：**
 - 实现方式 (draft model / Medusa head / Eagle)
@@ -694,7 +694,7 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 - SGLang 的 EAGLE 集成
 - NVIDIA TensorRT-LLM Blog: "Speculative Decoding in TensorRT-LLM"
 
-### Task 4.3: 量化模型生产工艺调研
+### Task 5.3: 量化模型生产工艺调研
 
 **Objective:** 了解工业界如何生产量化模型
 
@@ -706,7 +706,7 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 - 量化校准 (calibration) 数据选择策略
 - 量化模型评估流程（perplexity, benchmark tasks）
 
-### Task 4.4: 生产案例收集
+### Task 5.4: 生产案例收集
 
 **Objective:** 收集各厂商的量化推理落地经验
 
@@ -718,11 +718,11 @@ outlier_analysis → LLM.int8() (mixed-precision decomposition)
 
 ---
 
-## Phase 5: VLM 推理框架源码级深度分析
+## Phase 6: VLM 推理框架源码级深度分析
 
 > **核心目标：** 深入主流推理框架源码，理解量化推理与推测解码在工程上是如何落地的。不是看文档，而是看代码。
 
-### Task 5.1: vLLM 量化推理全链路源码分析
+### Task 6.1: vLLM 量化推理全链路源码分析
 
 **Complexity: HIGH | Delegate to: Codex**
 
@@ -798,7 +798,7 @@ csrc/quantization/           # CUDA kernel 实现
 
 ---
 
-### Task 5.2: vLLM / SGLang 推测解码源码分析
+### Task 6.2: vLLM / SGLang 推测解码源码分析
 
 **Complexity: HIGH | Delegate to: Codex**
 
@@ -856,7 +856,7 @@ vllm/spec_decode/
 
 ---
 
-### Task 5.3: TensorRT-LLM 量化与推测解码实现分析
+### Task 6.3: TensorRT-LLM 量化与推测解码实现分析
 
 **Complexity: HIGH | Delegate to: Codex**
 
@@ -885,7 +885,7 @@ tensorrt_llm/
 
 ---
 
-### Task 5.4: llama.cpp GGUF 量化实现分析
+### Task 6.4: llama.cpp GGUF 量化实现分析
 
 **Complexity: MEDIUM | Delegate to: Codex**
 
@@ -899,11 +899,11 @@ tensorrt_llm/
 
 ---
 
-## Phase 6: 工程方法论提炼
+## Phase 7: 工程方法论提炼
 
-> **核心目标：** 从 Phase 4 的工业调研和 Phase 5 的源码分析中，提炼出可复用的工程模式和方法论。这不是文献综述——这是"如果你要从零搭建一个量化推理框架，你应该怎么做"的蓝图。
+> **核心目标：** 从 Phase 5 的工业调研和 Phase 6 的源码分析中，提炼出可复用的工程模式和方法论。这不是文献综述——这是"如果你要从零搭建一个量化推理框架，你应该怎么做"的蓝图。
 
-### Task 6.1: 提炼「模型结构适配解析」方法论
+### Task 7.1: 提炼「模型结构适配解析」方法论
 
 **Objective:** 总结工业框架如何实现模型无关的量化推理适配层
 
@@ -921,7 +921,7 @@ tensorrt_llm/
 
 ---
 
-### Task 6.2: 提炼「运行时算子分发」方法论
+### Task 7.2: 提炼「运行时算子分发」方法论
 
 **Objective:** 总结量化 GEMM 算子的运行时选择与分发机制
 
@@ -939,7 +939,7 @@ tensorrt_llm/
 
 ---
 
-### Task 6.3: 提炼「量化算子适配」方法论
+### Task 7.3: 提炼「量化算子适配」方法论
 
 **Objective:** 总结从学术量化方法到生产级量化 kernel 的适配模式
 
@@ -956,7 +956,7 @@ tensorrt_llm/
 
 ---
 
-### Task 6.4: 提炼「推测解码方法实现」方法论
+### Task 7.4: 提炼「推测解码方法实现」方法论
 
 **Objective:** 总结推测解码的工程实现模式
 
@@ -975,7 +975,7 @@ tensorrt_llm/
 
 ---
 
-### Task 6.5: 撰写工程方法论总览文档
+### Task 7.5: 撰写工程方法论总览文档
 
 **Objective:** 将四个方法论文档合成为一份完整的工程实践指南
 
@@ -1000,9 +1000,9 @@ tensorrt_llm/
 
 ---
 
-## Phase 7: 合成与报告撰写
+## Phase 8: 合成与报告撰写
 
-### Task 7.1: 撰写技术综述文档
+### Task 8.1: 撰写技术综述文档
 
 **Objective:** 将知识库中的笔记合成为结构化的综述文档
 
@@ -1077,7 +1077,7 @@ tensorrt_llm/
 
 **输出:** `output/llm-efficient-inference-survey.md`
 
-### Task 7.2: 制作 PPT 汇报大纲
+### Task 8.2: 制作 PPT 汇报大纲
 
 **Objective:** 基于综述文档提取汇报蓝图
 
@@ -1085,7 +1085,7 @@ tensorrt_llm/
 
 包含：每页 slide 标题、要点、建议配图/表格、演讲备注要点
 
-### Task 7.3: 生成对比表格（独立文件）
+### Task 8.3: 生成对比表格（独立文件）
 
 **输出:**
 - `output/comparison-tables/quantization-methods.md` — 所有量化方法的全面对比
@@ -1094,9 +1094,9 @@ tensorrt_llm/
 
 ---
 
-## Phase 8: 知识库维护与完善
+## Phase 9: 知识库维护与完善
 
-### Task 8.1: Wiki 健康检查（Lint）
+### Task 9.1: Wiki 健康检查（Lint）
 
 **Objective:** 确保知识库质量
 
@@ -1106,7 +1106,7 @@ tensorrt_llm/
 - 检查 frontmatter 规范
 - 检查过期内容
 
-### Task 8.2: 交叉引用补全
+### Task 9.2: 交叉引用补全
 
 **Objective:** 在 all wiki 页面之间建立 >=2 条出链，确保概念间的联系网络完整
 

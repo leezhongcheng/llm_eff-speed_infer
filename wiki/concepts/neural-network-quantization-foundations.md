@@ -1,10 +1,17 @@
 ---
 title: 神经网络量化基础
-created: 2025-06-30
-updated: 2025-06-30
+created: 2026-06-30
+updated: 2026-07-01
 type: concept
 tags: [math-foundation, quantization, ptq, qat, outlier, calibration]
-sources: []
+sources:
+  - "Dettmers et al. (2022) — LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale — Outlier 分析与 mixed-precision decomposition 的原始文献 (arXiv:2208.07339)"
+  - "Frantar et al. (2023) — GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers — 逐层贪心量化 + Hessian 误差修正的原始文献 (arXiv:2210.17323)"
+  - "Xiao et al. (2023) — SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models — 跨层均衡迁移量化难度的原始文献 (arXiv:2211.10438)"
+  - "Lin et al. (2024) — AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration — 激活感知的 per-channel 缩放 (arXiv:2306.00978)"
+  - "Krishnamoorthi (2018) — Quantizing deep convolutional networks for efficient inference — §3-4 校准流程与量化训练方案"
+  - "Nagel et al. (2021) — A White Paper on Neural Network Quantization — §4-5 跨层均衡 (CLE) 与 bias correction"
+  - "Dettmers et al. (2023) — QLoRA: Efficient Finetuning of Quantized LLMs — NF4 格式 + block-wise 量化 + 量化微调 (arXiv:2305.14314)"
 confidence: high
 ---
 

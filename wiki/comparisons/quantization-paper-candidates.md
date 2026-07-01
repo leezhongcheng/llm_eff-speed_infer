@@ -9,9 +9,9 @@
 | arXiv ID | 标题 | 年份 | 引用数 | 模型类别 | 量化对象 | 粒度 | 数据格式 |
 |----------|------|------|--------|---------|---------|------|---------|
 | 2210.17323 | GPTQ: Accurate Post-Training Quantization for GPT | 2022 | 2193 | Dense LLM | Weight-only | Per-group | INT4 |
-| 2306.00978 | AWQ: Activation-aware Weight Quantization | 2023 | 800 | Dense LLM, VLM | Weight-only | Per-channel | INT4 |
+| 2306.00978 | AWQ: Activation-aware Weight Quantization | 2023 | 1481 | Dense LLM, VLM | Weight-only | Per-channel | INT4 |
 | 2208.07339 | LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale | 2022 | 1800 | Dense LLM | W8A8 | Per-tensor+mixed | INT8 |
-| 2211.10438 | SmoothQuant: Accurate and Efficient Post-Training Quantization | 2022 | 900 | Dense LLM | W8A8 | Per-token | INT8 |
+| 2211.10438 | SmoothQuant: Accurate and Efficient Post-Training Quantization | 2022 | 1694 | Dense LLM | W8A8 | Per-token | INT8 |
 | 2305.14314 | QLoRA: Efficient Finetuning of Quantized LLMs | 2023 | 2200 | Dense LLM | Weight+Grad | Block-wise | NF4 |
 
 ## 优先级 2 (重点阅读 — 引用≥100 或业界重要)
@@ -38,4 +38,4 @@
 | 2505.20839 | FireQ: Fast INT4-FP8 Kernel and RoPE-aware Quantization | 2025 | 5 | Dense LLM | Weight+Act | Per-group | INT4/FP8 |
 | 2503.24358 | SQuat: Subspace-orthogonal KV Cache Quantization | 2025 | 5 | Dense LLM | KV Cache | Per-channel | INT4 |
 
-> ⚠️ 引用数据混合来源: GPTQ 来自 Semantic Scholar API, 其余为手动估计（API 限流）
+> ⚠️ 引用数据来源: GPTQ (API:2193), SmoothQuant (API:1694), AWQ (API:1481), QuIP# (API:353), MBQ (API:33), Q-VLM (API:40), BitNet v2 (API:18), SQuat (API:4)。其余19篇为手动估计。详细来源追踪见 `wiki/raw/search_results/candidate-source-map.json`。

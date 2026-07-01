@@ -1,10 +1,17 @@
 ---
 title: 量化数学基础
-created: 2025-06-30
-updated: 2025-06-30
+created: 2026-06-30
+updated: 2026-07-01
 type: concept
 tags: [math-foundation, quantization, quantization-format]
-sources: []
+sources:
+  - "Gholami et al. (2021) — A Survey of Quantization Methods for Efficient Neural Network Inference — 量化综述，覆盖 §2-4 量化基础与 PTQ/QAT 全貌"
+  - "Nagel et al. (2021) — A White Paper on Neural Network Quantization — §2-3 均匀量化基础与误差分析"
+  - "Krishnamoorthi (2018) — Quantizing deep convolutional networks for efficient inference: A whitepaper — Google 量化白皮书，per-channel 量化方案"
+  - "Jacob et al. (2018) — Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference — TensorFlow Lite INT8 推理方案"
+  - "Bengio et al. (2013) — Estimating or Propagating Gradients Through Stochastic Neurons — STE 原始文献"
+  - "Gray (1984) — Vector Quantization — VQ 经典文献，码本学习理论基础"
+  - "Jégou et al. (2011) — Product Quantization for Nearest Neighbor Search — PQ 原始文献，AQLM/QuIP# 的数学源头"
 confidence: high
 ---
 

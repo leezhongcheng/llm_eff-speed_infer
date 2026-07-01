@@ -1,10 +1,16 @@
 ---
 title: 推测解码数学基础
-created: 2025-06-30
-updated: 2025-06-30
+created: 2026-06-30
+updated: 2026-07-01
 type: concept
 tags: [math-foundation, speculative-decoding, self-speculative, tree-attention]
-sources: []
+sources:
+  - "Leviathan et al. (2023) — Fast Inference from Transformers via Speculative Decoding — 开山之作，Theorem 1 losslessness 证明，§3 拒绝采样推导 (arXiv:2211.17192)"
+  - "Chen et al. (2023) — Accelerating Large Language Model Decoding with Speculative Sampling — DeepMind 独立工作，§2 推测采样算法 (arXiv:2302.01318)"
+  - "Miao et al. (2023) — SpecInfer: Accelerating Generative LLM Serving with Tree-based Speculative Inference and Verification — §3 Tree Attention 数学与多候选推测 (arXiv:2305.09781)"
+  - "Cai et al. (2024) — Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads — §2-3 多头草稿的 top-k 候选生成策略 (arXiv:2401.10774)"
+  - "Li et al. (2024) — Eagle: Speculative Sampling Requires Rethinking Feature Uncertainty — §2 Feature-level 自推测 (arXiv:2401.07851)"
+  - "Chen et al. (2024) — Sequoia: Scalable, Robust, and Hardware-aware Speculative Decoding — 动态树结构推测 (arXiv:2402.12374)"
 confidence: high
 ---
 
